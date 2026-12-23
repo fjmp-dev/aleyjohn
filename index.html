@@ -775,6 +775,7 @@ body.abierta .entra{animation:sube 1.2s cubic-bezier(.2,.7,.2,1) both;animation-
 <script>
   // ===== Datos de la boda =====
   const FECHA = new Date('2027-11-27T15:00:00-06:00'); // ceremonia, hora del centro de México
+  const HOJA = 'https://script.google.com/macros/s/AKfycbwXUeL1wPF6HA3WI0sH24tZvV4GukiAzJUQdxT6V9zNRh8ToFvS-sAVuDkMTIAy0gMs/exec';   // hoja «Asistencias a la boda de alita»
   const WHATSAPP = '525610112660';                      // recibe las confirmaciones
   const CANCION = 'musica/sin-ti.mp3';   // “Sin ti”, Los Panchos
   const FOTO = '';      // PENDIENTE: foto de los novios para la portada, p. ej. 'img/portada.jpg'
@@ -902,6 +903,7 @@ body.abierta .entra{animation:sube 1.2s cubic-bezier(.2,.7,.2,1) both;animation-
       (va ? `Confirmo mi asistencia a la boda de Ale y John para ${d.personas} ${d.personas === '1' ? 'persona' : 'personas'}.` : 'Lamentablemente no podré asistir a la boda de Ale y John.') +
       (para ? `\n(Invitación: ${para})` : '') + (d.mensaje ? `\n\n${d.mensaje}` : '');
     $('#rsvp-wa').href = wa(msg);
+    if (HOJA) fetch(HOJA, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ ...d, para }) });   // queda en la hoja aunque no envíen el WhatsApp
     $('#listo-texto').textContent = (va ? `${d.nombre.split(' ')[0]}, tu invitación quedó guardada en su sobre. ` : 'Te vamos a extrañar. ') +
       'Solo falta enviarles tu respuesta a los novios:';
 
